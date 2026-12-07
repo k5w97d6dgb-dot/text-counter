@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글자수 세기 — 바이트 계산기 (NEIS·공백 포함/제외) 무료</title>
+<meta name="description" content="글자수와 바이트를 입력하는 즉시 계산합니다. 공백 포함·제외 글자수, NEIS(나이스) 바이트, UTF-8·EUC-KR 바이트, 단어 수·줄 수를 한 화면에서. 자소서·블로그·인스타·유튜브 제목·문자(SMS) 제한 프리셋과 실시간 미리보기. 서버 전송 없이 브라우저 안에서만 처리합니다.">
+<meta name="keywords" content="글자수 세기, 글자수 계산기, 바이트 계산기, NEIS 바이트, 나이스 바이트, 생기부 바이트, 공백 제외 글자수, 자소서 글자수, UTF-8 바이트, EUC-KR 바이트, 인스타그램 글자수, 유튜브 제목 글자수, 문자 90바이트">
+<meta name="author" content="디지털 꿀팁 연구소 (Digital Tips Lab)">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://k5w97d6dgb-dot.github.io/text-counter/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="글자수 계산기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="글자수 세기 — 바이트 계산기 (NEIS·공백 포함/제외)">
+<meta property="og:description" content="공백 포함·제외 글자수, NEIS·UTF-8·EUC-KR 바이트, 단어 수·줄 수를 실시간으로. 자소서·SNS·문자 제한 프리셋과 미리보기. 파일은 서버로 전송되지 않습니다.">
+<meta property="og:url" content="https://k5w97d6dgb-dot.github.io/text-counter/">
+<meta property="og:image" content="https://k5w97d6dgb-dot.github.io/text-counter/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="글자수·바이트 계산기 — NEIS·공백 포함/제외·UTF-8·EUC-KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="글자수 세기 — 바이트 계산기 (NEIS·공백 포함/제외)">
+<meta name="twitter:description" content="공백 포함·제외 글자수와 NEIS·UTF-8·EUC-KR 바이트를 실시간 계산. 100% 브라우저 로컬 처리.">
+<meta name="twitter:image" content="https://k5w97d6dgb-dot.github.io/text-counter/og-image.png">
+<meta name="theme-color" content="#0d9488" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d9488'/%3E%3Ctext x='50' y='68' font-family='Arial,sans-serif' font-size='46' font-weight='700' fill='white' text-anchor='middle'%3E123%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "글자수·바이트 계산기",
+  "url": "https://k5w97d6dgb-dot.github.io/text-counter/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (Web Browser)",
+  "inLanguage": "ko",
+  "description": "공백 포함·제외 글자수, NEIS(나이스) 바이트, UTF-8·EUC-KR 바이트, 단어 수와 줄 수를 브라우저에서 실시간으로 계산하는 무료 도구.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": [
+    "공백 포함·제외 글자수 실시간 계산",
+    "NEIS(나이스) 바이트 계산 (한글 3B, 영문·숫자·공백 1B, 줄바꿈 2B)",
+    "UTF-8 · EUC-KR 바이트 계산",
+    "이모지·한글 조합을 한 글자로 세는 정확한 카운트",
+    "자소서·블로그·인스타그램·유튜브 제목·문자(SMS) 제한 프리셋",
+    "플랫폼별 실시간 미리보기와 진행 바",
+    "줄 수·단어 수, 공백 제거·정리 복사",
+    "목표 글자수 설정과 남은 분량 표시",
+    "브라우저 로컬 임시저장 및 초기화",
+    "100% 브라우저 로컬 처리"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "NEIS(나이스) 바이트는 일반 바이트와 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "NEIS는 한글 1자를 3바이트, 영문·숫자·공백·기본 기호를 1바이트, 줄바꿈(엔터)을 2바이트로 셉니다. 흔히 쓰는 EUC-KR 기준(한글 2바이트)과 값이 다르므로, 학교생활기록부 분량은 NEIS 기준으로 확인해야 합니다. 이 도구는 NEIS 바이트를 따로 표시하고 줄바꿈 1바이트 기준도 선택할 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "공백 제외 글자수에는 줄바꿈도 빠지나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 공백 제외 글자수는 스페이스, 탭, 줄바꿈을 모두 제외한 글자 수입니다. 공백 포함 글자수는 줄바꿈을 한 글자로 셉니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이모지나 한글 조합은 몇 글자로 세나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "사람이 보는 한 글자(자소 단위)를 기준으로 셉니다. 예를 들어 가족 이모지 👨‍👩‍👧‍👦는 여러 코드로 이루어져 있지만 1글자로 계산합니다. 다만 바이트 수는 훨씬 커서, 같은 이모지가 UTF-8로는 25바이트입니다. 글자수와 바이트가 크게 차이 나는 이유입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "정말 서버로 전송되지 않나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 이 사이트는 백엔드가 없는 GitHub Pages 정적 페이지이고, 모든 계산은 브라우저 자바스크립트로만 수행합니다. 외부 라이브러리·CDN·분석 도구·광고 스크립트를 넣지 않았습니다. 페이지를 연 뒤에는 인터넷 연결을 끊어도 계산이 동작하며, 브라우저 개발자 도구의 네트워크 탭에서도 입력한 글이 전송되는 요청을 볼 수 없습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "입력한 글이 저장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 localStorage에만 임시저장되어, 새로고침하거나 창을 닫아도 같은 기기·같은 브라우저에서 이어 쓸 수 있습니다. 서버나 다른 기기로는 전송되지 않으며, 초기화 버튼을 누르면 즉시 지워집니다. 공용 컴퓨터에서는 사용 후 초기화하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "자소서 글자수 제한은 몇 자인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "기관과 문항마다 다릅니다. 1,000자·1,500자·2,000자 등이 흔히 쓰이지만, 지원하는 곳의 모집요강과 입력 화면에 표시된 기준이 우선입니다. 이 도구의 프리셋은 참고용이며 직접 목표를 입력할 수도 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "문자(SMS)는 몇 바이트까지 보낼 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "국내 SMS는 보통 완성형(EUC-KR) 기준 90바이트로, 한글 45자 정도입니다. 이를 넘으면 LMS(2,000바이트)나 MMS로 바뀌거나 여러 건으로 나뉘어 발송될 수 있습니다. 통신사와 요금제, 발송 앱에 따라 기준이 다를 수 있습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "UTF-8과 EUC-KR 바이트는 왜 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "UTF-8은 한글을 3바이트로, EUC-KR(완성형)은 2바이트로 저장합니다. 웹페이지·API·데이터베이스는 대부분 UTF-8을 쓰고, 오래된 시스템과 문자메시지는 EUC-KR 기준을 쓰는 경우가 많습니다. 완성형에 없는 이모지 같은 문자는 EUC-KR에서 ?로 바뀌어 1바이트로 계산됩니다." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "글자수와 바이트를 계산하는 방법",
+  "inLanguage": "ko",
+  "totalTime": "PT1M",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "글 붙여넣기", "text": "계산기 입력창에 글을 쓰거나 붙여넣으면 글자수와 바이트가 바로 계산됩니다." },
+    { "@type": "HowToStep", "position": 2, "name": "기준 선택", "text": "자소서·NEIS·블로그·인스타그램·유튜브·문자 등 플랫폼 프리셋을 고르거나 목표 글자수를 직접 입력합니다." },
+    { "@type": "HowToStep", "position": 3, "name": "남은 분량 확인", "text": "진행 바와 미리보기로 한도까지 남은 글자·바이트를 확인하고, 필요하면 공백 정리 복사로 분량을 줄입니다." }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#counter">계산기로 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="글자수 계산기 홈">
+      <span class="brand-mark" aria-hidden="true">123</span>
+      <span class="brand-text">글자수 계산기</span>
+    </a>
+    <nav class="header-nav" aria-label="주요 메뉴">
+      <a href="#counter">계산기</a>
+      <a href="#basis">계산 기준</a>
+      <a href="#howto">사용법</a>
+      <a href="#faq">FAQ</a>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="라이트/다크 테마 전환" title="테마 전환">
+        <span class="theme-icon" aria-hidden="true">◐</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="trust-badge" role="note">
+        <span class="dot" aria-hidden="true"></span>
+        서버 전송 없이 브라우저 안에서만 로컬 처리
+      </span>
+      <h1>글자수·바이트 계산기<br>NEIS부터 공백 제외까지 한 번에</h1>
+      <p class="lead">자소서, 과제, 블로그, 인스타그램, 유튜브 제목, 문자까지.<br class="pc-only">
+        글을 입력하는 순간 글자수·바이트·단어 수·줄 수가 계산되고, 플랫폼별 한도와 미리보기가 함께 바뀝니다.</p>
+      <ul class="hero-points">
+        <li>공백 포함·제외</li>
+        <li>NEIS 바이트</li>
+        <li>UTF-8 · EUC-KR</li>
+        <li>이모지 정확 카운트</li>
+        <li>회원가입·설치 없음</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="counter" class="tools" aria-label="글자수 계산기">
+    <div class="wrap">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>글자수 · 바이트 계산</h2>
+            <p>아래 칸에 글을 쓰거나 붙여넣으세요. 입력과 동시에 모든 수치가 갱신됩니다.</p>
+          </div>
+          <div class="panel-tools">
+            <span class="save-state" id="saveState" aria-live="off">자동 임시저장 준비됨</span>
+            <button type="button" class="link-btn" id="resetSave">저장 초기화</button>
+          </div>
+        </div>
+
+        <div class="editor">
+          <label class="visually-hidden" for="textInput">글자수를 계산할 글</label>
+          <textarea id="textInput" class="text-input" spellcheck="false" placeholder="여기에 글을 입력하거나 붙여넣으세요.&#10;&#10;예) 안녕하세요. 글자수와 바이트를 동시에 확인할 수 있습니다.&#10;줄을 바꾸면 NEIS 기준으로 2바이트가 더해집니다."></textarea>
+          <div class="editor-bar">
+            <span class="editor-hint">입력한 글은 이 브라우저 밖으로 나가지 않습니다.</span>
+            <button type="button" class="link-btn" id="clearAll">전체 지우기</button>
+          </div>
+        </div>
+
+        <div class="stat-grid" aria-label="글자수 요약">
+          <div class="stat-card primary">
+            <span class="stat-label">공백 포함 글자수</span>
+            <span class="stat-value"><span id="statChars">0</span><span class="unit">자</span></span>
+            <span class="stat-hint">줄바꿈을 1자로 포함</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">공백 제외 글자수</span>
+            <span class="stat-value"><span id="statCharsNoSpace">0</span><span class="unit">자</span></span>
+            <span class="stat-hint">스페이스·탭·줄바꿈 제외</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">단어 수</span>
+            <span class="stat-value"><span id="statWords">0</span><span class="unit">개</span></span>
+            <span class="stat-hint">띄어쓰기 기준</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">줄 수</span>
+            <span class="stat-value"><span id="statLines">0</span><span class="unit">줄</span></span>
+            <span class="stat-hint">엔터로 나눈 줄</span>
+          </div>
+        </div>
+
+        <div class="byte-grid" aria-label="바이트 계산">
+          <div class="byte-card accent">
+            <div class="byte-head">
+              <span class="byte-name">NEIS 바이트</span>
+              <span class="byte-tag">학교생활기록부</span>
+            </div>
+            <span class="byte-value"><span id="statNeis">0</span><span class="unit">B</span></span>
+            <p class="byte-hint">한글 3B · 영문·숫자·공백 1B · 줄바꿈 <span id="lbHint">2B</span></p>
+            <p class="byte-breakdown" id="neisBreakdown">한글 0자 · 영문·숫자·기호 0자 · 공백 0개 · 줄바꿈 0회</p>
+          </div>
+          <div class="byte-card">
+            <div class="byte-head">
+              <span class="byte-name">UTF-8 바이트</span>
+              <span class="byte-tag">웹 · API</span>
+            </div>
+            <span class="byte-value"><span id="statUtf8">0</span><span class="unit">B</span></span>
+            <p class="byte-hint">한글 3B · 영문 1B · 이모지 4B</p>
+            <p class="byte-breakdown">웹페이지·DB·API에서 쓰는 표준 인코딩</p>
+          </div>
+          <div class="byte-card">
+            <div class="byte-head">
+              <span class="byte-name">EUC-KR 바이트</span>
+              <span class="byte-tag">문자 · 구형 시스템</span>
+            </div>
+            <span class="byte-value"><span id="statEuckr">0</span><span class="unit">B</span></span>
+            <p class="byte-hint">한글 2B · 영문·숫자·공백 1B</p>
+            <p class="byte-breakdown" id="euckrNote">완성형 기준 · 문자(SMS) 90B 확인용</p>
+          </div>
+        </div>
+
+        <div class="limit-preview">
+          <div class="limit-panel">
+            <label class="field-label" for="presetSelect">목표 · 플랫폼 제한</label>
+            <select id="presetSelect" class="select">
+              <option value="none">제한 없음 (자유롭게 확인)</option>
+              <optgroup label="자기소개서 · 과제">
+                <option value="resume1000">자기소개서 1,000자</option>
+                <option value="resume1500">자기소개서 1,500자</option>
+                <option value="resume2000">자기소개서 2,000자</option>
+                <option value="neis1500">NEIS 세특 1,500B (한글 약 500자)</option>
+                <option value="neis900">NEIS 행동특성 900B (한글 약 300자)</option>
+              </optgroup>
+              <optgroup label="블로그 · SNS">
+                <option value="blog2000">블로그 글 2,000자 (권장)</option>
+                <option value="insta2200">인스타그램 캡션 2,200자</option>
+                <option value="yt100">유튜브 제목 100자</option>
+                <option value="sms90">문자(SMS) 90B (한글 약 45자)</option>
+              </optgroup>
+              <option value="custom">직접 목표 입력</option>
+            </select>
+
+            <div class="custom-row" id="customRow" hidden>
+              <select id="customMetric" class="select" aria-label="직접 목표 기준">
+                <option value="chars">글자수</option>
+                <option value="neis">NEIS 바이트</option>
+                <option value="euckr">EUC-KR 바이트</option>
+              </select>
+              <input type="number" id="customLimit" class="number-input" min="1" max="1000000" step="1" placeholder="예: 800" inputmode="numeric" aria-label="직접 목표 값">
+            </div>
+
+            <div class="limit-body" id="limitBody">
+              <div class="limit-top">
+                <span class="limit-current" id="limitCurrent">0 / —</span>
+                <span class="limit-remain" id="limitRemain">프리셋을 고르면 남은 분량을 보여줍니다</span>
+              </div>
+              <div class="progress" role="progressbar" aria-label="목표 대비 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="limitProgress">
+                <div class="progress-bar" id="limitFill"></div>
+              </div>
+              <p class="limit-note" id="limitNote">프리셋의 한도는 참고용입니다. 실제 입력 화면에 표시되는 기준을 우선 확인하세요.</p>
+            </div>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-head">
+              <span class="preview-label">실시간 미리보기</span>
+              <span class="preview-kind" id="previewKind">기본</span>
+            </div>
+            <div class="preview-body" id="previewBody" aria-live="polite">
+              <p class="preview-empty">플랫폼을 고르면 그 화면에 가까운 미리보기가 나타납니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyAll">전체 복사</button>
+          <button type="button" class="btn btn-secondary" id="copyNoSpace">공백 모두 제거 복사</button>
+          <button type="button" class="btn btn-secondary" id="copyClean">줄바꿈·공백 정리 복사</button>
+          <button type="button" class="btn btn-ghost" id="downloadTxt">TXT로 저장</button>
+        </div>
+
+        <div class="local-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          <p><strong>서버 전송 없이 브라우저 안에서만 로컬 처리.</strong> 입력한 글은 어떤 서버로도 보내지 않고, 외부 라이브러리·분석 도구도 불러오지 않습니다. 임시저장은 이 브라우저의 localStorage에만 남고 초기화 버튼으로 지울 수 있습니다. 페이지를 연 뒤에는 인터넷 연결을 끊어도 계산이 동작합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="basis" class="basis">
+    <div class="wrap">
+      <h2>계산 기준을 투명하게</h2>
+      <p class="section-lead">같은 글이라도 어떤 기준으로 세느냐에 따라 숫자가 달라집니다. 이 도구가 쓰는 기준은 다음과 같습니다.</p>
+
+      <div class="table-wrap">
+        <table class="basis-table">
+          <caption class="visually-hidden">글자수와 바이트 계산 기준 비교</caption>
+          <thead>
+            <tr>
+              <th scope="col">기준</th>
+              <th scope="col">한글</th>
+              <th scope="col">영문·숫자·공백</th>
+              <th scope="col">줄바꿈</th>
+              <th scope="col">주로 쓰는 곳</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">글자수</th>
+              <td>1자</td>
+              <td>1자</td>
+              <td>1자</td>
+              <td>자소서·과제·SNS</td>
+            </tr>
+            <tr class="is-accent">
+              <th scope="row">NEIS 바이트</th>
+              <td>3B</td>
+              <td>1B</td>
+              <td>2B <span class="small">(1B 선택 가능)</span></td>
+              <td>학교생활기록부</td>
+            </tr>
+            <tr>
+              <th scope="row">UTF-8 바이트</th>
+              <td>3B</td>
+              <td>1B</td>
+              <td>1B (LF) / 2B (CRLF)</td>
+              <td>웹·API·데이터베이스</td>
+            </tr>
+            <tr>
+              <th scope="row">EUC-KR 바이트</th>
+              <td>2B</td>
+              <td>1B</td>
+              <td>1B (LF) / 2B (CRLF)</td>
+              <td>문자(SMS)·구형 시스템</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="basis-grid">
+        <div class="basis-card">
+          <h3>NEIS(나이스) 줄바꿈 기준</h3>
+          <p>NEIS는 줄바꿈(엔터)을 보통 2바이트로 셉니다. 안내 자료에 따라 1바이트로 보는 경우도 있어 두 값을 모두 확인할 수 있게 했습니다.</p>
+          <div class="radio-row" role="radiogroup" aria-label="NEIS 줄바꿈 바이트">
+            <label class="radio-chip"><input type="radio" name="lb" value="2" checked> 줄바꿈 2B (기본)</label>
+            <label class="radio-chip"><input type="radio" name="lb" value="1"> 줄바꿈 1B</label>
+          </div>
+        </div>
+        <div class="basis-card">
+          <h3>글자수는 '사람이 보는 한 글자'</h3>
+          <p>이모지와 결합 문자, 조합용 한글 자모는 자소(grapheme) 단위로 셉니다. 예를 들어 👨‍👩‍👧‍👦는 1글자이고, e에 결합 악센트를 붙인 é도 1글자입니다. 바이트는 실제 저장 바이트로 따로 계산합니다.</p>
+        </div>
+        <div class="basis-card">
+          <h3>EUC-KR에서 표현할 수 없는 문자</h3>
+          <p>이모지처럼 완성형(EUC-KR)에 없는 문자는 실제 변환 시 <code>?</code>로 바뀌어 1바이트가 됩니다. 이 도구는 그 기준으로 계산하고, 해당 문자가 있으면 알려 줍니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="howto" class="howto">
+    <div class="wrap">
+      <h2>사용법</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-num">1</span>
+          <h3>글 입력·붙여넣기</h3>
+          <p>입력창에 글을 쓰거나 붙여넣으면 공백 포함·제외 글자수와 바이트가 즉시 계산됩니다.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>목표·플랫폼 선택</h3>
+          <p>자소서, NEIS, 블로그, 인스타그램, 유튜브 제목, 문자(SMS) 중 하나를 고르거나 목표를 직접 입력합니다.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>남은 분량 확인·정리</h3>
+          <p>진행 바와 미리보기로 한도까지 남은 양을 확인하고, 공백 정리 복사나 TXT 저장으로 마무리합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <details>
+        <summary>NEIS(나이스) 바이트는 일반 바이트와 무엇이 다른가요?</summary>
+        <p>NEIS는 한글 1자를 3바이트, 영문·숫자·공백·기본 기호를 1바이트, 줄바꿈(엔터)을 2바이트로 셉니다. 흔히 쓰는 EUC-KR 기준(한글 2바이트)과 값이 다르기 때문에, 학교생활기록부 분량은 NEIS 기준으로 확인해야 합니다. 이 도구는 NEIS 바이트를 따로 표시하고, 줄바꿈을 1바이트로 보는 기준도 선택할 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>공백 제외 글자수에는 줄바꿈도 빠지나요?</summary>
+        <p>네. 공백 제외 글자수는 스페이스, 탭, 줄바꿈을 모두 제외한 글자 수입니다. 공백 포함 글자수는 줄바꿈을 한 글자로 셉니다. 두 값을 나란히 보면 불필요한 빈 줄이 얼마나 분량을 차지하는지 알 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>이모지나 한글 조합은 몇 글자로 세나요?</summary>
+        <p>사람이 보는 한 글자(자소 단위)를 기준으로 셉니다. 예를 들어 가족 이모지 👨‍👩‍👧‍👦는 여러 코드로 이루어져 있지만 1글자로 계산합니다. 다만 바이트 수는 훨씬 커서 같은 이모지가 UTF-8로는 25바이트입니다. 글자수와 바이트가 크게 차이 나는 이유입니다.</p>
+      </details>
+      <details>
+        <summary>정말 서버로 전송되지 않나요?</summary>
+        <p>네. 이 사이트는 백엔드가 없는 GitHub Pages 정적 페이지이고, 모든 계산은 브라우저 자바스크립트로만 수행합니다. 외부 라이브러리·CDN·분석 도구·광고 스크립트를 넣지 않았습니다. 페이지를 연 뒤에는 인터넷 연결을 끊어도 계산이 동작하며, 브라우저 개발자 도구의 네트워크 탭에서도 입력한 글이 전송되는 요청을 볼 수 없습니다.</p>
+      </details>
+      <details>
+        <summary>입력한 글이 저장되나요?</summary>
+        <p>이 브라우저의 localStorage에만 임시저장되어, 새로고침하거나 창을 닫아도 같은 기기·같은 브라우저에서 이어 쓸 수 있습니다. 서버나 다른 기기로는 전송되지 않으며, '저장 초기화' 버튼을 누르면 즉시 지워집니다. 공용 컴퓨터에서는 사용 후 초기화하세요.</p>
+      </details>
+      <details>
+        <summary>자소서 글자수 제한은 몇 자인가요?</summary>
+        <p>기관과 문항마다 다릅니다. 1,000자·1,500자·2,000자 등이 흔히 쓰이지만, 지원하는 곳의 모집요강과 입력 화면에 표시된 기준이 우선입니다. 이 도구의 프리셋은 참고용이며, '직접 목표 입력'으로 원하는 값을 넣을 수 있습니다.</p>
+      </details>
+      <details>
+        <summary>문자(SMS)는 몇 바이트까지 보낼 수 있나요?</summary>
+        <p>국내 SMS는 보통 완성형(EUC-KR) 기준 90바이트로, 한글 45자 정도입니다. 이를 넘으면 LMS(2,000바이트)나 MMS로 바뀌거나 여러 건으로 나뉘어 발송될 수 있습니다. 통신사와 요금제, 발송 앱에 따라 기준이 다를 수 있으니 중요한 문자는 발송 화면의 안내를 확인하세요.</p>
+      </details>
+      <details>
+        <summary>UTF-8과 EUC-KR 바이트는 왜 다른가요?</summary>
+        <p>UTF-8은 한글을 3바이트로, EUC-KR(완성형)은 2바이트로 저장합니다. 웹페이지·API·데이터베이스는 대부분 UTF-8을 쓰고, 오래된 시스템과 문자메시지는 EUC-KR 기준을 쓰는 경우가 많습니다. 완성형에 없는 이모지 같은 문자는 EUC-KR에서 ?로 바뀌어 1바이트로 계산됩니다.</p>
+      </details>
+      <details>
+        <summary>모바일에서도 쓸 수 있나요?</summary>
+        <p>네. 화면 크기에 맞춰 배치가 바뀌는 반응형 페이지이며, 라이트·다크 테마를 지원합니다. 계산은 기기 안에서만 이루어지므로 민감한 글도 서버로 나가지 않습니다.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="trust-badge small"><span class="dot" aria-hidden="true"></span>서버 전송 없이 브라우저 안에서만 로컬 처리</span>
+    <p class="footer-links">
+      <a href="#counter">계산기</a> · <a href="#basis">계산 기준</a> · <a href="#howto">사용법</a> · <a href="#faq">FAQ</a>
+    </p>
+    <p class="footer-tools">
+      다른 무료 도구: <a href="https://k5w97d6dgb-dot.github.io/pdf-tools/">PDF 도구</a> ·
+      <a href="https://k5w97d6dgb-dot.github.io/image-tools/">이미지 도구</a>
+    </p>
+    <p class="footer-note">© <span id="year">2026</span> 디지털 꿀팁 연구소 (Digital Tips Lab) · 서버 없이 브라우저에서 직접 처리합니다</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
