@@ -497,6 +497,7 @@ function init() {
 
   /* ---------- 임시저장 ---------- */
   let saveTimer = 0;
+  let toastTimer = 0;
   function saveNow() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -809,7 +810,6 @@ function init() {
   }
 
   /* ---------- 토스트 ---------- */
-  let toastTimer = 0;
   function showToast(message, isError) {
     el.toast.textContent = message;
     el.toast.hidden = false;
