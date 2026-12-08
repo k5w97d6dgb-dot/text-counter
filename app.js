@@ -261,36 +261,77 @@ function neisBytes(text, lineBreakBytes) {
   return { total, hangul, ascii, spaces, breaks, other };
 }
 
+/* ------------------------------------------------------------
+   EUC-KR(완성형) 2바이트 역표
+   범위를 어림잡지 않고, 브라우저의 TextDecoder('euc-kr')로 실제 2바이트 조합
+   (선행 0x81~0xFE, 후행 0x41~0xFE)을 하나씩 디코드해 '글자 -> 2바이트' 역표를 만든다.
+   표에 없는 문자는 실제 변환에서 '?'(1B)로 바뀌므로 1B로 센다.
+   예) ① ⅰ 처럼 완성형에 있는 기호는 2B, ☀ £ — 처럼 없는 문자는 1B.
+   ------------------------------------------------------------ */
+let eucKrTable = null;
+let eucKrTableBuilt = false;
+
+function getEucKrTable() {
+  if (eucKrTableBuilt) return eucKrTable;
+  eucKrTableBuilt = true;
+  try {
+    if (typeof TextDecoder === 'undefined') return null;
+    const decoder = new TextDecoder('euc-kr', { fatal: true });
+    const pair = new Uint8Array(2);
+    const table = new Set();
+    for (let lead = 0x81; lead <= 0xFE; lead++) {
+      pair[0] = lead;
+      for (let trail = 0x41; trail <= 0xFE; trail++) {
+        pair[1] = trail;
+        let decoded;
+        try {
+          decoded = decoder.decode(pair);
+        } catch (err) {
+          continue; // 이 조합은 완성형에 없음
+        }
+        if (decoded && decoded.length === 1 && decoded.charCodeAt(0) !== 0xFFFD) {
+          table.add(decoded);
+        }
+      }
+    }
+    if (table.size > 1000) eucKrTable = table;
+  } catch (err) {
+    eucKrTable = null;
+  }
+  return eucKrTable;
+}
+
 /**
- * EUC-KR(완성형)에 들어가는 문자인지. 완성형에 없는 문자(이모지 등)는
- * 실제 변환 시 '?'(1B)가 되므로 비용을 1로 센다.
+ * TextDecoder를 쓸 수 없는 아주 오래된 환경을 위한 근사 판정.
+ * 한글 음절·한자·전각 기호만 2B로 보고 나머지는 1B로 본다(정확도 낮음).
  */
-function isEucKrDoubleByte(cp) {
-  if (cp === 0x200D) return false; // ZWJ는 완성형에 없음(? 1B)
+function approximateEucKrDoubleByte(cp) {
   return (cp >= 0xAC00 && cp <= 0xD7A3) || // 한글 음절
-    (cp >= 0x1100 && cp <= 0x11FF) ||       // 한글 자모
     (cp >= 0x3130 && cp <= 0x318F) ||       // 호환 자모
     (cp >= 0x4E00 && cp <= 0x9FFF) ||       // 한자
-    (cp >= 0x3400 && cp <= 0x4DBF) ||       // 한자 확장 A
     (cp >= 0xF900 && cp <= 0xFAFF) ||       // 호환 한자
     (cp >= 0x3040 && cp <= 0x30FF) ||       // 히라가나·가타카나
-    (cp >= 0x3000 && cp <= 0x303F) ||       // CJK 기호
     (cp >= 0xFF01 && cp <= 0xFF60) ||       // 전각 영숫자·기호
-    (cp >= 0xFFE0 && cp <= 0xFFE6) ||
-    (cp >= 0x2000 && cp <= 0x206F) ||       // 일반 구두점(… · — ‘ ’ “ ”)
-    (cp >= 0x00A0 && cp <= 0x00FF) ||       // 라틴-1 보충(£, ₩ 등)
-    (cp >= 0x2190 && cp <= 0x21FF) ||       // 화살표
-    (cp >= 0x2200 && cp <= 0x22FF) ||       // 수학 기호
-    (cp >= 0x2500 && cp <= 0x257F) ||       // 상자 그리기
-    (cp >= 0x25A0 && cp <= 0x25FF) ||       // 도형
-    (cp >= 0x2600 && cp <= 0x26FF) ||       // 기타 기호
-    cp === 0x20AC;
+    (cp >= 0xFFE0 && cp <= 0xFFE6);
 }
 
 function euckrCostOfChar(ch) {
   const cp = ch.codePointAt(0);
   if (cp <= 0x7F) return 1;
-  return isEucKrDoubleByte(cp) ? 2 : 1;
+  if (ch.length !== 1) return 1; // 서로게이트 쌍(완성형 밖) = ? 1B
+  const table = getEucKrTable();
+  if (table) return table.has(ch) ? 2 : 1;
+  return approximateEucKrDoubleByte(cp) ? 2 : 1;
+}
+
+/** 완성형에 없는 문자(실제 변환 시 ? 1B)인지 */
+function isEucKrMissing(ch) {
+  const cp = ch.codePointAt(0);
+  if (cp <= 0x7F) return false;
+  if (ch.length !== 1) return true;
+  const table = getEucKrTable();
+  if (table) return !table.has(ch);
+  return !approximateEucKrDoubleByte(cp);
 }
 
 function euckrBytes(text) {
@@ -310,7 +351,7 @@ function euckrBytes(text) {
       total += 1; breaks++;
       continue;
     }
-    if (cp > 0x7F && !isEucKrDoubleByte(cp)) unrepresentable++;
+    if (isEucKrMissing(ch)) unrepresentable++;
     total += euckrCostOfChar(ch);
   }
 
